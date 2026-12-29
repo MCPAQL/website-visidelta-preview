@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group MCP tools into five CRUDE endpoints with MCP-AQL. Get the adapter tools, explore the JSON and compare the cost of loading tool definitions.">
+  <title>MCP-AQL | Five endpoints for your MCP tools</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+  <script src="js/copy-command.js" defer></script>
+</head>
+<body class="product">
+  <header>
+    <div class="container">
+      <nav aria-label="Main">
+        <a class="logo" href="index.html"><span class="logo-mark"></span>MCP-AQL</a>
+        <ul class="nav-links">
+          <li><a href="docs/index.html">Docs</a></li>
+          <li><a href="apis/index.html">Adapters</a></li>
+          <li><a href="case-studies/github-mcp.html">Case study</a></li>
+          <li><a href="https://github.com/MCPAQL">GitHub</a></li>
+        </ul>
+        <a class="search-link" href="search.html" aria-label="Search documentation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="8" cy="8" r="6"></circle><path d="m13 13 5 5"></path>
+          </svg>
+        </a>
+        <a class="spec-link" href="https://mcpaql.org">← Read the Spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <div class="container">
+        <h1 id="headline">All your MCP tools. <span>Five endpoints.</span></h1>
+        <p class="pitch">MCP-AQL groups tools by what they do. Load schemas on demand and
+          use about <a href="#tokens">85–96% fewer tokens</a> for tool definitions at startup.</p>
+
+        <div class="actions">
+          <div class="quickstart">
+            <div class="command">
+              <code>npm install @modelcontextprotocol/sdk</code>
+              <button type="button" data-copy hidden aria-label="Copy command">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="6" y="6" width="10" height="10" rx="2"></rect>
+                  <path d="M3 12H2V2h10v1"></path>
+                </svg>
+              </button>
+            </div>
+            <span role="status"></span>
+          </div>
+          <a class="studio" href="studio-coming-soon/">Try the Studio →</a>
+        </div>
+        <p class="setup">Install the MCP SDK, then <a href="adapter-reference/guides/development.html#2-prerequisites">build your first adapter ↗</a></p>
+
+        <div class="comparison">
+          <div class="listing">
+            <div class="listing-title">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="1" y="1" width="6" height="6" rx="1"></rect><rect x="11" y="1" width="6" height="6" rx="1"></rect>
+                <rect x="1" y="11" width="6" height="6" rx="1"></rect><rect x="11" y="11" width="6" height="6" rx="1"></rect>
+              </svg>
+              <h2>Discrete tools</h2>
+              <span>~30 tools</span>
+            </div>
+            <pre><code>{
+  <span>"tools"</span>: [
+    { <span>"name"</span>: <b>"create_branch"</b> },
+    { <span>"name"</span>: <b>"list_issues"</b> },
+    { <span>"name"</span>: <b>"update_gist"</b> },
+    { <span>"name"</span>: <b>"delete_file"</b> },
+    { <span>"name"</span>: <b>"merge_pull_request"</b> }
+  ]
+}</code></pre>
+          </div>
+          <div class="listing crude">
+            <div class="listing-title">
+              <svg width="20" height="18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+                <path d="m10 1 9 4-9 4-9-4zM1 9l9 4 9-4M1 13l9 4 9-4"></path>
+              </svg>
+              <h2>MCP-AQL CRUDE</h2>
+              <span>5 endpoints</span>
+            </div>
+            <pre><code>{
+  <span>"tools"</span>: [
+    { <span>"name"</span>: <b>"mcp_aql_create"</b> },
+    { <span>"name"</span>: <b>"mcp_aql_read"</b> },
+    { <span>"name"</span>: <b>"mcp_aql_update"</b> },
+    { <span>"name"</span>: <b>"mcp_aql_delete"</b> },
+    { <span>"name"</span>: <b>"mcp_aql_execute"</b> }
+  ]
+}</code></pre>
+          </div>
+        </div>
+        <p class="caption">These excerpts show tool names only. The adapter routes <code>list_issues</code> through <code>mcp_aql_read</code> and <code>delete_file</code> through <code>mcp_aql_delete</code>.</p>
+
+        <a class="discovery" href="spec/introspection.html#72-comparison-with-discrete-tools">
+          <span><strong>~29,600 tokens</strong>50+ discrete tools upfront</span>
+          <span aria-hidden="true">→</span>
+          <span><strong>~2,600 tokens</strong>Single mode + 10 lookups</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="sites">
+      <p class="container"><strong>mcpaql.com</strong> is home to the developer tools and upcoming Adapter Studio.
+        <a href="https://mcpaql.org">mcpaql.org ↗</a> hosts the open protocol specification and research.</p>
+    </div>
+
+    <div class="container">
+      <section class="detail" aria-labelledby="architecture">
+        <div>
+          <p class="eyebrow">Architecture</p>
+          <h2 id="architecture">From N tools to 5 endpoints</h2>
+          <p>An adapter maps each operation to Create, Read, Update, Delete or Execute. Your MCP server keeps its existing tools and transport.</p>
+          <p>Agents can tell a read from a delete by the endpoint alone. When they need an operation’s parameters, they ask for its schema with <code>introspect</code>.</p>
+          <a href="docs/getting-started.html#end-to-end-walkthrough">Walk through a request →</a>
+        </div>
+        <img src="images/crude.svg" width="414" height="315" alt="Traditional MCP tools, from tool_1 through tool_N, map by behavior to MCP-AQL’s CREATE, READ, UPDATE, DELETE and EXECUTE endpoints.">
+      </section>
+
+      <section class="detail" aria-labelledby="tokens">
+        <div>
+          <p class="eyebrow">Tool registration</p>
+          <h2 id="tokens">85–96% fewer tokens</h2>
+          <p>CRUDE registers five tools at startup. Single mode routes every operation through one tool. Both let your agent discover the details later.</p>
+          <p>In single mode, ten schema lookups add about 1,500 tokens to the initial 1,100.</p>
+          <a href="docs/getting-started.html#token-efficiency-story">Compare endpoint modes →</a>
+        </div>
+        <figure class="chart">
+          <figcaption>Estimated tokens at startup</figcaption>
+          <div>Discrete tools (50+) <strong>~29,600</strong></div>
+          <meter min="0" max="29600" value="29600" aria-label="Discrete tools, estimated tokens"></meter>
+          <div>CRUDE (5 endpoints) <strong>~4,500</strong></div>
+          <meter min="0" max="29600" value="4500" aria-label="CRUDE, estimated tokens"></meter>
+          <div>Single mode (1 endpoint) <strong>~1,100</strong></div>
+          <meter min="0" max="29600" value="1100" aria-label="Single mode, estimated tokens"></meter>
+        </figure>
+      </section>
+
+      <section class="study" aria-labelledby="github">
+        <div>
+          <p class="eyebrow">GitHub MCP case study</p>
+          <h2 id="github">89 tools behind 5 endpoints</h2>
+          <p>With all GitHub toolsets enabled, the adapter cut the <code>tools/list</code> response from 271,152 to 4,591 bytes. That’s a measured 98.3% drop in wire size.</p>
+        </div>
+        <a href="case-studies/github-mcp.html">Read the case study →</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="docs/getting-started.html">Get started</a>
+        <a href="adapter-reference/index.html">Adapter reference</a>
+        <a href="https://github.com/MCPAQL/examples">Examples</a>
+        <a href="https://github.com/MCPAQL/tools">Tools</a>
+        <a href="launch-checklist.html">Launch checklist</a>
+        <a href="https://mcpaql.org">Read the spec at mcpaql.org ↗</a>
+      </div>
+      <p>© 2026 DollhouseMCP Inc. d/b/a Dollhouse Research</p>
+    </div>
+  </footer>
+</body>
+</html>

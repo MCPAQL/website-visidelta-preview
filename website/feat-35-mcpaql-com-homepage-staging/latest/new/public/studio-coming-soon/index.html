@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Adapter Studio is coming soon. Generate an MCP-AQL adapter locally with the GitHub MCP example schema.">
+  <title>MCP-AQL | Adapter Studio is coming soon</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <script src="../js/copy-command.js" defer></script>
+</head>
+<body class="product">
+  <header>
+    <div class="container">
+      <nav aria-label="Main">
+        <a class="logo" href="../index.html"><span class="logo-mark"></span>MCP-AQL</a>
+        <ul class="nav-links">
+          <li><a href="../docs/index.html">Docs</a></li>
+          <li><a href="../apis/index.html">Adapters</a></li>
+          <li><a href="../case-studies/github-mcp.html">Case study</a></li>
+          <li><a href="https://github.com/MCPAQL">GitHub</a></li>
+        </ul>
+        <a class="search-link" href="../search.html" aria-label="Search documentation">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="8" cy="8" r="6"></circle><path d="m13 13 5 5"></path>
+          </svg>
+        </a>
+        <a class="spec-link" href="https://mcpaql.org">← Read the Spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="intro">
+    <div class="container">
+      <p class="eyebrow">Adapter Studio</p>
+      <h1>Studio is <span>coming soon.</span></h1>
+      <p class="pitch">Adapter Studio will let you paste your MCP tool list and see how each operation maps to CRUDE.</p>
+      <section class="local-setup">
+        <h2>Generate an adapter locally</h2>
+        <ol>
+          <li>Clone the <a href="https://github.com/MCPAQL/adapter-generator/tree/develop">adapter generator</a> on <code>develop</code>. Run <code>npm install</code> and <code>npm run build</code> in the repo root.</li>
+          <li>Save the <a href="https://github.com/MCPAQL/examples/blob/3b360afbd030410528a00e79d36e63fed83ae479/generated/github-mcp-all/schema/adapter-schema.json">GitHub MCP example schema</a> there as <code>adapter-schema.json</code>.</li>
+          <li>Run this command to generate a TypeScript package in a new <code>my-adapter</code> directory.</li>
+        </ol>
+        <div class="quickstart">
+          <div class="command">
+            <code>node dist/generate-cli.js --input adapter-schema.json --out my-adapter</code>
+            <button type="button" data-copy hidden aria-label="Copy command">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="6" y="6" width="10" height="10" rx="2"></rect>
+                <path d="M3 12H2V2h10v1"></path>
+              </svg>
+            </button>
+          </div>
+          <span role="status"></span>
+        </div>
+        <a href="../case-studies/github-mcp.html">See the GitHub MCP results →</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="../docs/getting-started.html">Get started</a>
+        <a href="../adapter-reference/index.html">Adapter reference</a>
+        <a href="https://github.com/MCPAQL/examples">Examples</a>
+        <a href="https://github.com/MCPAQL/tools">Tools</a>
+        <a href="../launch-checklist.html">Launch checklist</a>
+        <a href="https://mcpaql.org">Read the spec at mcpaql.org ↗</a>
+      </div>
+      <p>© 2026 DollhouseMCP Inc. d/b/a Dollhouse Research</p>
+    </div>
+  </footer>
+</body>
+</html>

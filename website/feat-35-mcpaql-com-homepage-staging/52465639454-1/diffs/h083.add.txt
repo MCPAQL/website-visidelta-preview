@@ -1,0 +1,19 @@
+MCP-AQL | Adapter Studio is coming soon
+Adapters
+Case study
+← Read the Spec
+Adapter Studio
+Studio is coming soon.
+Adapter Studio will let you paste your MCP tool list and see how each operation maps to CRUDE.
+Generate an adapter locally
+Clone the adapter generator on develop . Run npm install and npm run build in the repo root.
+Save the GitHub MCP example schema there as adapter-schema.json .
+Run this command to generate a TypeScript package in a new my-adapter directory.
+node dist/generate-cli.js --input adapter-schema.json --out my-adapter
+See the GitHub MCP results →
+Get started
+Adapter reference
+Examples
+Launch checklist
+Read the spec at mcpaql.org ↗
+© 2026 DollhouseMCP Inc. d/b/a Dollhouse Research
